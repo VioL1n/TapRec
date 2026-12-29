@@ -9,7 +9,7 @@ import java.io.*;
 public final class RecordingProvider extends ContentProvider {
     @Override public boolean onCreate() { return true; }
     private File file(Uri uri) throws FileNotFoundException {
-        if (!"cn.local.quickrecorder.files".equals(uri.getAuthority()) || uri.getPathSegments().size()!=1) throw new FileNotFoundException();
+        if (!(getContext().getPackageName()+".files").equals(uri.getAuthority()) || uri.getPathSegments().size()!=1) throw new FileNotFoundException();
         String name = uri.getLastPathSegment();
         if (name == null || !name.matches("[0-9]{8}_[0-9]{6}_[0-9]{3}\\.m4a")) throw new FileNotFoundException();
         File f = new File(Status.dir(getContext()),name);

@@ -2,15 +2,36 @@ plugins { id 'com.android.application' }
 android {
     namespace 'cn.local.quickrecorder'
     compileSdk 36
+    buildToolsVersion '36.0.0'
     defaultConfig {
-        applicationId 'cn.local.quickrecorder'
+        applicationId 'cn.local.quickrecorder.release'
         minSdk 29
         targetSdk 36
-        versionCode 4
-        versionName '0.4-test'
+        versionCode 10
+        versionName '1.0'
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.dev' }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+        }
+    }
+    sourceSets.main.assets.srcDir rootProject.file('third_party')
+}
+// Robolectric supplies Conscrypt's desktop implementation for the host JVM.
+configurations.matching { it.name.endsWith('UnitTestRuntimeClasspath') }.configureEach {
+    exclude group: 'org.conscrypt', module: 'conscrypt-android'
+}
+dependencies {
+    implementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16'
 }

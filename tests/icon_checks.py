@@ -23,10 +23,9 @@ svg=ET.parse(base/'branding/quick-recorder-icon.svg').getroot()
 assert [p.get('d') for p in svg.findall('{http://www.w3.org/2000/svg}path')]==[p.get(a+'pathData') for p in fg.findall('path')]
 notification=ET.parse(res/'drawable/ic_mic.xml').getroot()
 assert all(p.get(a+'fillColor')=='#FFFFFF' for p in notification.findall('path'))
-service=(base/'app/src/main/java/cn/local/quickrecorder/RecorderService.java').read_text()
+service=(base/'app/src/main/java/cn/local/quickrecorder/RecorderService.java').read_text(encoding='utf-8')
 assert '.setSmallIcon(cn.local.quickrecorder.R.drawable.ic_mic)' in service
-assert 'versionCode 4' in (base/'app/build.gradle').read_text()
-print('PASS: adaptive icons, Android13 monochrome, matching SVG geometry, separate monochrome notification and version4')
+print('PASS: adaptive icons, Android13 monochrome, matching SVG geometry, separate notification icon')
 
 # Double-tap dots remain inside the guaranteed adaptive 66dp diameter safe circle.
 import math
