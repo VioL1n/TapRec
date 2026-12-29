@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">快捷录音·正式版</string>
+    <string name="app_name" translatable="false">TapRec</string>
     <string name="accessibility_description">仅用于锁屏时双击音量下键开始或停止录音，不读取窗口和屏幕文字，不主动点亮或解锁。不会拦截正常音量调节。普通模式需要息屏常显，增强模式需在应用内另行授权。录音有持续通知，可随时停止。本应用不是无障碍辅助工具。</string>
 </resources>

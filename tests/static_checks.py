@@ -31,6 +31,10 @@ assert provider.get(a+'exported') == 'false' and provider.get(a+'grantUriPermiss
 assert provider.get(a+'authorities') == '${applicationId}.files'
 release = (base/'app/build.gradle').read_text(encoding='utf-8')
 assert "applicationId 'cn.local.quickrecorder.release'" in release
-assert "versionName '1.0'" in release and "versionCode 10" in release
+assert "versionName '1.0.1'" in release and "versionCode 11" in release
+strings = ET.parse(base/'app/src/main/res/values/strings.xml').getroot()
+assert app.get(a+'label') == '@string/app_name'
+assert strings.find("string[@name='app_name']").text == 'TapRec'
+assert "VERSION, CODE = '1.0.1', '11'" in (base/'tools/build_local.py').read_text(encoding='utf-8')
 assert 'productFlavors' not in release
 print('PASS: permission allowlist, private receiver and files, backup exclusions, microphone FGS, single release')

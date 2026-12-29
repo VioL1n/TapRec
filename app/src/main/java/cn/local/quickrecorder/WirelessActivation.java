@@ -267,7 +267,7 @@ final class WirelessActivation {
         if (observing) try { app.getContentResolver().unregisterContentObserver(wireless); } catch (RuntimeException ignored) { }
     }
     private static Thread background(Runnable action) {
-        Thread thread = new Thread(action, "QuickRecorder-Volume");
+        Thread thread = new Thread(action, "TapRec-Volume");
         thread.setDaemon(true);
         thread.start();
         return thread;

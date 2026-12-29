@@ -23,7 +23,7 @@ final class Home implements MainActivity.Screen {
         ui = a.ui;
         LinearLayout page = ui.page();
         LinearLayout heading = ui.row();
-        TextView title = ui.label("快捷录音",33,ui.text,750);
+        TextView title = ui.label(a.getString(R.string.app_name),33,ui.text,750);
         title.setLetterSpacing(-.025f);
         title.setAccessibilityHeading(true);
         heading.addView(title,ui.flex());

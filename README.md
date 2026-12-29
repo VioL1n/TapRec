@@ -1,8 +1,8 @@
-# 快捷录音 · 1.0 正式版
+# TapRec
 
 锁屏后，快速按两次**音量下键**开始录音，再按两次停止并保存。也可以直接点首页的红色按钮。录音过程中有持续通知，可随时停止。
 
-**[下载 Android 安装包](https://github.com/VioL1n/quick-recorder/releases/download/v1.0.0/QuickRecorder-1.0.apk)**　·　[图文使用手册](docs/USER_GUIDE.md)　·　[离线 PDF](https://github.com/VioL1n/quick-recorder/releases/download/v1.0.0/QuickRecorder-1.0-Guide.pdf)　·　[发布说明与校验文件](https://github.com/VioL1n/quick-recorder/releases/tag/v1.0.0)
+**[下载 Android 安装包](https://github.com/VioL1n/TapRec/releases/download/v1.0.1/TapRec-1.0.1.apk)**　·　[图文使用手册](docs/USER_GUIDE.md)　·　[离线 PDF](https://github.com/VioL1n/TapRec/releases/download/v1.0.1/TapRec-1.0.1-Guide.pdf)　·　[发布说明与校验文件](https://github.com/VioL1n/TapRec/releases/tag/v1.0.1)
 
 <p>
   <img src="docs/images/home.png" width="285" alt="浅色首页，普通模式、录音列表与开始录音按钮">
@@ -10,11 +10,13 @@
   <img src="docs/images/recording.png" width="285" alt="深色首页，增强模式已连接、计时器、波形与停止按钮">
 </p>
 
-<sub>界面由 1.0 的 Android 视图渲染，列表和波形使用模拟数据。</sub>
+<sub>界面由 TapRec 1.0.1 的 Android 视图渲染，列表和波形使用模拟数据。</sub>
 
 ## 安装前先看
 
-1.0 只提供一个 APK，名称为 **快捷录音·正式版**。新包名 `cn.local.quickrecorder.release` 使用独立签名，可与 0.4 和测试版并存。旧录音、权限和无线配对不会自动迁移。请先在旧版中导出重要文件，关闭旧版的增强模式、双击快捷键和无障碍服务，再为正式版授权。无需卸载旧版。
+**从 1.0 升级**　先停止并保存正在进行的录音，直接安装 `TapRec-1.0.1.apk`。包名和签名保持不变，无需卸载。更新后，原有录音和设置会保留。若增强连接中断，请打开无线调试，在「设置 → 增强模式」里点「重新激活」。
+
+**从 0.4 或测试版迁移**　这些应用与 TapRec 的数据相互独立。请先在旧版中导出重要录音，停用旧版的增强模式、双击快捷键和无障碍服务，再为 TapRec 授权。需要增强模式时请重新配对。
 
 ## 选择录音方式
 
@@ -29,11 +31,11 @@
 ## 第一次使用
 
 1. 允许麦克风和通知。手动录几秒，点方块停止，播放试听。
-2. 点右上角齿轮，开启「启用双击快捷键」，再点「系统无障碍服务」，允许「快捷录音·正式版」。
+2. 点右上角齿轮，开启「启用双击快捷键」，再点「系统无障碍服务」，允许「TapRec」。
 3. 普通模式请设置息屏常显。若希望时钟消失后仍能双击，按[增强模式配对步骤](docs/USER_GUIDE.md#enhanced)完成本机激活。
 4. 锁屏后快速短按两次音量下键，说几句话，约 5 秒后再双击。若没有停止反馈，请立即查看录音通知，点「停止并保存」。解锁后试听新文件。
 
-普通模式受系统按键分发影响。增强模式仅支持可由系统调试服务读取独立音量下键的兼容 64 位设备。相同的增强触发方案已在一台 Redmi K100 Pro 的测试版上实测，关闭无线调试并拔线后可以在全黑屏幕下启停并试听有声。正式版使用新的应用身份，其他机型及系统更新后的表现请以实测为准。
+普通模式受系统按键分发影响。增强模式仅支持可由系统调试服务读取独立音量下键的兼容 64 位设备。1.0 曾在一台 Redmi K100 Pro 上验证过完全熄屏双击，关闭无线调试后能启停录音并试听有声。1.0.1 沿用相同的按键和录音逻辑。兼容性请以当前手机实测为准。
 
 ## 文件与隐私
 

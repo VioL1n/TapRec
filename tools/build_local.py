@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build-local' / 'test'
 LIBS = ROOT / '.toolchain' / 'embedded'
 BASE = 'cn.local.quickrecorder'
-VERSION, CODE = '1.0', '10'
+VERSION, CODE = '1.0.1', '11'
 SDK = Path(os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or '.')
 TOOLS = SDK / 'build-tools' / '36.0.0'
 PLATFORM = SDK / 'platforms' / 'android-36' / 'android.jar'
@@ -99,7 +99,7 @@ def sign(aligned, apk):
         if not key.is_file():
             run(jdk('keytool'), '-genkeypair', '-keystore', key, '-storepass:env', 'QR_STOREPASS',
                 '-keypass:env', 'QR_STOREPASS', '-alias', alias, '-keyalg', 'RSA', '-keysize', '3072',
-                '-validity', '3650', '-dname', 'CN=QuickRecorder Local Test,O=Local Test,C=CN')
+                '-validity', '3650', '-dname', 'CN=TapRec Local Test,O=Local Test,C=CN')
     run(*signer, 'sign', '--ks', key, '--ks-key-alias', alias, '--ks-pass', 'env:QR_STOREPASS',
         '--v4-signing-enabled', 'false', '--out', apk, aligned)
     run(*signer, 'verify', '--verbose', '--print-certs', apk)
@@ -107,7 +107,7 @@ def sign(aligned, apk):
 
 def build(work):
     version = VERSION + '-local'
-    apk = OUT / ('QuickRecorder-' + version + '.apk')
+    apk = OUT / ('TapRec-' + version + '.apk')
     generated, classes, dex = [work / name for name in ('generated', 'classes', 'dex')]
     for folder in (generated, classes, dex):
         folder.mkdir()

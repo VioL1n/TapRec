@@ -1,6 +1,7 @@
 package cn.local.quickrecorder;
 
 import android.app.AlertDialog;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.provider.Settings;
 import android.widget.*;
@@ -46,8 +47,18 @@ final class SettingsScreen implements MainActivity.Screen {
         ui.link(help,Kind.BOOK,Ui.BLUE,"使用手册",() -> a.show(Page.GUIDE));
         ui.link(help,Kind.WAVE,Ui.INDIGO,"检测息屏双击",() -> a.show(Page.DETECTION));
         ui.link(help,Kind.SHIELD,Ui.GRAY,"权限与隐私",() -> disclosure(false));
-        ui.add(page,ui.centered(a.getString(R.string.app_name)+"  1.0",13,ui.muted,400),23);
+        ui.add(page,ui.centered(versionLabel(),13,ui.muted,400),23);
         ui.mount(page,ui.navigation("设置",a::navigateBack),null);
+    }
+
+    private String versionLabel() {
+        String name = a.getString(R.string.app_name);
+        try {
+            String version = a.getPackageManager().getPackageInfo(a.getPackageName(),0).versionName;
+            return version == null ? name : name + "  " + version;
+        } catch (PackageManager.NameNotFoundException ignored) {
+            return name;
+        }
     }
 
     private void toggle(boolean on) {

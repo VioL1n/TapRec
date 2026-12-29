@@ -16,6 +16,7 @@ import io.github.muntashirakon.adb.AdbStream;
 
 /** Only two operations are exposed: local pairing and starting our fixed key reader. */
 final class LocalAdb {
+    static final String DEVICE_NAME = "TapRec@Android";
     private static final String KEYSTORE = "AndroidKeyStore";
     private static final String ALIAS = "quick-recorder-local-adb-v1";
 
@@ -30,7 +31,7 @@ final class LocalAdb {
                 KeyPairGenerator generator = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_RSA, KEYSTORE);
                 generator.initialize(new KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_SIGN)
                         .setKeySize(2048)
-                        .setCertificateSubject(new X500Principal("CN=QuickRecorder"))
+                        .setCertificateSubject(new X500Principal("CN=TapRec"))
                         .setDigests(KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA384,
                                 KeyProperties.DIGEST_SHA512, KeyProperties.DIGEST_NONE)
                         .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PSS,
@@ -48,7 +49,7 @@ final class LocalAdb {
         }
         @Override protected PrivateKey getPrivateKey() { return identity.getPrivateKey(); }
         @Override protected Certificate getCertificate() { return identity.getCertificate(); }
-        @Override protected String getDeviceName() { return "QuickRecorder@Android"; }
+        @Override protected String getDeviceName() { return DEVICE_NAME; }
     }
 
     static void pair(int port, String code) throws Exception {

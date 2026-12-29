@@ -62,11 +62,11 @@ final class EnhancementScreen implements MainActivity.Screen {
         LinearLayout steps = ui.group(guide,"第一次使用");
         ui.article(steps,"1   打开无线调试","连接可信的 Wi-Fi。点「首次配对」，进入开发者选项并打开「无线调试」。");
         ui.article(steps,"2   获取配对码","进入「无线调试」，点「使用配对码配对设备」。保留系统弹窗。");
-        ui.article(steps,"3   在通知中配对","下拉并展开快捷录音的通知，点「输入配对码」。若未识别端口，请依次输入配对端口、空格和六位码。");
+        ui.article(steps,"3   在通知中配对","下拉并展开「"+a.getString(R.string.app_name)+" · 本机配对」通知，点「输入配对码」。若未识别端口，请依次输入配对端口、空格和六位码。");
         ui.article(steps,"4   确认连接","首页显示「增强模式 · 已连接」后，可关闭无线调试。等屏幕全黑再双击音量下键测试。");
         LinearLayout recovery = ui.group(page,"连接与授权");
         ui.article(recovery,"重启或连接中断","系统按键服务和无线调试可用时会尝试重连。若未恢复，请连接 Wi-Fi、打开无线调试，再点「重新激活」。");
-        ui.article(recovery,"停用或取消授权","关闭增强开关即可回到普通模式。要撤销配对，在系统无线调试的已配对设备中忘记 QuickRecorder@Android。");
+        ui.article(recovery,"停用或取消授权","关闭增强开关即可回到普通模式。要撤销配对，在系统无线调试的已配对设备中忘记 "+LocalAdb.DEVICE_NAME+"。从 1.0 升级时，原有配对可能仍显示 QuickRecorder@Android。");
         ui.note(page,"适用于 Android 11 及以上且有独立音量下键的兼容设备。无需额外安装 Shizuku。");
         ui.mount(page,ui.navigation("增强模式",a::navigateBack),null);
     }

@@ -3,6 +3,8 @@ package cn.local.quickrecorder;
 import android.Manifest;
 import android.app.AlertDialog;
 import android.app.Application;
+import android.app.Notification;
+import android.app.NotificationManager;
 import android.os.Build;
 import android.os.Looper;
 import android.view.View;
@@ -44,6 +46,43 @@ public class InterfaceTest {
                 if (hasText(group.getChildAt(i), fragment)) return true;
         }
         return false;
+    }
+
+    @Test public void launcherTitleAndSettingsShareTheSameName() throws Exception {
+        String name = app.getPackageName().endsWith(".dev") ? "TapRec Dev" : "TapRec";
+        assertEquals(name, app.getApplicationInfo().loadLabel(app.getPackageManager()).toString());
+        String version = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName;
+        try (ActivityController<MainActivity> c = Robolectric.buildActivity(MainActivity.class).setup()) {
+            View root = c.get().getWindow().getDecorView();
+            assertTrue(hasText(root, name));
+            button(root, "设置").performClick();
+            assertTrue(hasText(root, name + "  " + version));
+            button(root, "增强模式").performClick();
+            assertTrue(hasText(root, name + " · 本机配对"));
+            assertTrue(hasText(root, "TapRec@Android"));
+        }
+    }
+
+    @Test public void notificationNamesFollowLauncherLabel() {
+        shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS);
+        NotificationManager manager = app.getSystemService(NotificationManager.class);
+        String name = app.getString(R.string.app_name);
+        try {
+            assertTrue(PairingReceiver.prompt(app, "test-pair", 0));
+            assertEquals(name + " · 本机配对", notificationTitle(manager));
+            PairingReceiver.result(app, "测试");
+            assertEquals(name + " · 本机激活", notificationTitle(manager));
+            PairingReceiver.connected(app);
+            assertEquals(name + " · 完全熄屏增强已连接", notificationTitle(manager));
+        } finally {
+            PairingReceiver.clear(app);
+        }
+    }
+
+    private static String notificationTitle(NotificationManager manager) {
+        var active = manager.getActiveNotifications();
+        assertEquals(1, active.length);
+        return active[0].getNotification().extras.getCharSequence(Notification.EXTRA_TITLE).toString();
     }
 
     @Test public void guideExplainsBothModesAndSurvivesRecreation() {
